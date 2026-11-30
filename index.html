@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zombie-Koop · Ein Hobby-Spiel in Arbeit</title>
+<meta name="description" content="Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Ein Hobby-Spiel in Arbeit.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1312">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="hero">
+  <div class="sun"></div>
+  <!-- Wolken: berechnetes Rauschen (feTurbulence), breit gezogen wie Schichtwolken -->
+  <svg class="sky" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="wolken" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.012" numOctaves="5" seed="7"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.065  0 0 0 0 0.07  0 0 0 2.4 -1.05"/>
+      </filter>
+      <filter id="wolken2" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.02" numOctaves="4" seed="23"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.2  0 0 0 0 0.12  0 0 0 2 -1.1"/>
+      </filter>
+    </defs>
+    <rect width="1200" height="600" filter="url(#wolken2)" opacity=".55"/>
+    <rect width="1200" height="600" filter="url(#wolken)"/>
+  </svg>
+  <div class="fog"></div><div class="fog f2"></div>
+  <svg class="land" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="fern" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="wald" x="-5%" y="-40%" width="110%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09 0.05" numOctaves="3" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation=".8"/>
+      </filter>
+      <filter id="rau" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+      </filter>
+      <linearGradient id="dunst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3330"/><stop offset="1" stop-color="#222624"/></linearGradient>
+    </defs>
+    <!-- ferne Hügel, unscharf und heller (Dunst) -->
+    <path fill="url(#dunst)" filter="url(#fern)" d="M0 175 Q150 140 300 165 T600 150 T900 160 T1200 140 V300 H0Z"/>
+    <!-- Waldkante -->
+    <path fill="#1a1f1d" filter="url(#wald)" d="M0 205 L1200 195 V300 H0Z"/>
+    <!-- Dorf, Kirchturm, Baum, Strommast mit leicht ausgefransten Rändern -->
+    <g filter="url(#rau)" fill="#0e1211">
+      <path d="M0 236 L60 236 L60 206 L90 186 L120 206 L120 236 L210 236 L210 196 L230 196 L230 156 L238 146 L246 156 L246 196 L300 196 L300 211 L340 184 L380 211 L380 238 L520 238 L540 216 L560 238 L700 234 L700 202 L735 178 L770 202 L770 234 L860 234 L880 166 L900 234 L1010 232 L1020 211 L1060 211 L1070 232 L1200 228 V300 H0Z"/>
+      <path fill="none" stroke="#0e1211" stroke-width="4" d="M420 262 L432 168 M414 180 L452 186"/>
+      <path fill="none" stroke="#0e1211" stroke-width="1.2" d="M452 186 Q560 214 700 196 M414 180 Q330 206 240 190"/>
+    </g>
+    <path fill="#0b0e0d" d="M0 270 Q300 250 600 266 T1200 258 V300 H0Z"/>
+  </svg>
+  <!-- toter Baum: berechnet (verzweigt, Äste teils abgebrochen), eigene Fläche, damit er nicht verzerrt -->
+  <svg class="baum" viewBox="100 -42 220 344" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="none" stroke="#0e1211" stroke-linecap="round" filter="url(#rau)">
+      <path stroke-width="11" d="M150 300Q180 256 161 206"/>
+      <path stroke-width="7" d="M161 206Q181 171 195 133M161 206Q170 177 152 153"/>
+      <path stroke-width="4.5" d="M195 133Q202 105 225 87M195 133Q190 105 210 84M152 153Q149 135 151 117M152 153Q144 141 139 127"/>
+      <path stroke-width="2.8" d="M225 87Q247 75 251 51M225 87Q220 64 231 42M210 84Q213 63 221 44M210 84Q208 69 211 54M151 117Q164 108 163 91M151 117Q147 108 145 97M139 127Q140 118 136 109M139 127Q131 121 127 112"/>
+      <path stroke-width="1.7" d="M251 51Q268 45 274 27M231 42Q233 26 237 11M231 42Q239 24 231 6M221 44Q236 34 240 16M221 44Q218 33 217 22M211 54Q216 44 215 32M211 54Q202 46 202 34M163 91Q172 84 181 76M163 91Q164 82 169 73M163 91Q161 81 155 72M145 97Q146 88 153 81M145 97Q139 91 141 83M136 109Q135 103 133 97M136 109Q132 108 128 104M127 112Q125 106 126 100M127 112Q127 104 121 99M127 112Q123 109 119 107"/>
+      <path stroke-width="1" d="M274 27Q286 21 292 9M274 27Q284 20 285 8M237 11Q240 4 246 -3M237 11Q239 -2 237 -15M231 6Q239 -4 242 -16M231 6Q233 -4 233 -14M231 6Q219 -4 213 -18M240 16Q242 3 255 -2M240 16Q240 5 246 -5M217 22Q220 13 217 5M217 22Q210 18 210 10M215 32Q220 27 220 21M215 32Q213 23 213 13M202 34Q204 29 203 24M202 34Q198 28 196 21M181 76Q185 71 190 68M181 76Q182 69 185 63M169 73Q171 66 175 60M169 73Q167 67 166 60M155 72Q156 66 157 60M155 72Q154 66 152 61M155 72Q153 65 147 61M153 81Q157 78 161 75M153 81Q151 76 153 70M141 83Q142 79 142 74M141 83Q138 79 137 74M141 83Q138 80 137 77M133 97Q134 93 134 89M133 97Q129 94 128 89M128 104Q128 101 126 99M128 104Q125 103 123 101M126 100Q127 95 129 91M126 100Q125 97 125 93M121 99Q122 92 118 87M121 99Q117 96 115 93M119 107Q119 104 118 101M119 107Q115 107 113 103"/>
+      <path stroke-width=".6" d="M292 9Q300 4 311 2M292 9Q298 5 299 -4M292 9Q297 3 295 -6M285 8Q287 -2 295 -7M285 8Q287 1 287 -6M251 51Q248 45 251 39M246 -3Q250 -8 255 -12M246 -3Q247 -9 246 -15M237 -15Q245 -19 247 -29M237 -15Q237 -22 235 -30M237 -15Q230 -21 231 -29M242 -16Q250 -20 255 -28M242 -16Q246 -23 243 -31M233 -14Q233 -22 238 -28M233 -14Q231 -22 227 -29M213 -18Q208 -26 206 -34M213 -18Q203 -23 199 -32M255 -2Q260 -8 264 -14M255 -2Q257 -8 259 -14M246 -5Q248 -10 254 -13M246 -5Q247 -12 243 -18M217 5Q218 0 218 -5M217 5Q214 -1 211 -7M210 10Q207 6 207 1M210 10Q208 8 207 7M220 21Q224 19 227 17M220 21Q222 18 221 14M220 21Q220 17 219 14M213 13Q215 9 215 4M213 13Q211 8 208 3M203 24Q204 21 204 18M203 24Q201 21 202 18M196 21Q197 17 199 13M196 21Q195 17 192 14M196 21Q193 17 188 13M190 68Q192 68 194 68M190 68Q196 67 198 62M190 68Q194 66 194 62M185 63Q185 59 188 56M185 63Q183 57 185 52M175 60Q178 55 183 52M175 60Q178 56 177 52M175 60Q174 56 171 54M166 60Q164 55 168 50M166 60Q163 56 161 53M157 60Q159 59 160 58M157 60Q159 56 157 53M157 60Q156 55 152 51M152 61Q152 55 155 51M152 61Q148 57 149 51M152 61Q147 58 145 54M147 61Q149 56 149 50M147 61Q145 58 143 55M147 61Q144 58 141 56M161 75Q163 71 168 71M161 75Q164 72 164 68M153 81Q155 78 154 75M153 70Q154 66 155 62M153 70Q151 69 151 67M142 74Q143 71 144 69M142 74Q142 72 141 71M137 74Q136 71 136 67M137 74Q135 71 133 70M137 77Q134 74 135 71M137 77Q135 74 133 73M145 97Q143 95 140 92M136 109Q138 107 138 104M134 89Q136 88 138 87M134 89Q134 87 134 84M134 89Q134 89 133 88M128 89Q127 85 127 81M128 89Q127 84 123 83M126 99Q126 97 126 94M126 99Q124 97 124 95M123 101Q122 99 121 96M123 101Q122 98 119 98M129 91Q132 88 134 84M129 91Q130 90 130 89M129 91Q131 87 129 84M125 93Q124 91 125 89M125 93Q123 92 123 90M118 87Q120 84 121 81M118 87Q116 82 117 77M118 87Q114 86 113 83M115 93Q113 91 113 89M115 93Q113 92 112 90M118 101Q119 100 119 97M118 101Q117 101 117 100M113 103Q112 102 111 100M113 103Q110 103 108 101M119 107Q118 107 117 107"/>
+  </g></svg>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-text">
+    <span class="label">Ein Hobby-Spiel · in Arbeit</span>
+    <h1>Jahrzehnte danach.<br>Ein Dorf. Und wir.</h1>
+    <p>Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Gebaut mit Unreal Engine 5.8, Claude hilft beim Programmieren.</p>
+    <p class="stand">Stand: 30.11.2026 · Der endgültige Name wird gerade im Freundeskreis abgestimmt.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Bereiche der Seite">
+  <a href="#uebersicht" data-tab="uebersicht">Übersicht</a>
+  <a href="#galerie" data-tab="galerie">Galerie</a>
+  <a href="#story" data-tab="story">Story</a>
+  <a href="#ki-pc" data-tab="ki-pc">KI-PC</a>
+</nav>
+
+<main id="inhalt">
+
+  <!-- ÜBERSICHT -->
+  <div class="panel" id="p-uebersicht">
+    <section class="reveal">
+      <span class="label">Wo wir stehen</span>
+      <h2>Der Weg bis zum Spiel</h2>
+      <!-- Fortschritt: Klasse "done" = geschafft, "now" = gerade dran. --p = Länge der Leuchtlinie in Prozent (je Stufe ca. 11). -->
+      <div class="path" style="--p:3" role="list" aria-label="Fahrplan S0 bis S8">
+        <span class="fill" aria-hidden="true"></span>
+        <div class="stop now" role="listitem"><span class="dot">S0</span>Idee &amp; Konzept<span class="sr-only"> (gerade dran)</span></div>
+        <div class="stop" role="listitem"><span class="dot">S1</span>Projekt anlegen</div>
+        <div class="stop" role="listitem"><span class="dot">S2</span>Erste eigene Figur</div>
+        <div class="stop" role="listitem"><span class="dot">S3</span>Prototyp: das Dorf</div>
+        <div class="stop" role="listitem"><span class="dot">S4</span>Spielregeln</div>
+        <div class="stop" role="listitem"><span class="dot">S5</span>Welt &amp; Inhalte</div>
+        <div class="stop" role="listitem"><span class="dot">S6</span>Ton, Menüs, Speichern</div>
+        <div class="stop" role="listitem"><span class="dot">S7</span>Testen &amp; flüssig machen</div>
+        <div class="stop" role="listitem"><span class="dot">S8</span>Veröffentlichen?</div>
+      </div>
+      <div class="path-note">
+        <div class="meter-label"><span>Befragung zur Spielidee</span><span>8 von 9 Runden fertig</span></div>
+        <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="8" aria-label="Befragung zur Spielidee"><span style="width:89%"></span></div>
+        <p class="muted">Rahmen, Kern des Spiels, Welt, Figuren, Spielregeln, Aussehen, Ton und Bedienung sind besprochen. Es fehlt Runde 9: Name und Veröffentlichung. Danach wird das Konzept geschrieben und der erste kleine Prototyp festgelegt. Gebaut wird noch nicht: Erst kommt der Plan, dann das Unreal-Projekt.</p>
+      </div>
+      <details class="more">
+        <summary>Alle Stufen genauer</summary>
+        <ol class="road">
+          <li class="now"><span class="code">S0</span><span><strong>Befragung und Konzept</strong> (läuft): Spielidee festhalten, Umfang prüfen, ersten Prototyp festlegen.</span></li>
+          <li><span class="code">S0b</span><span>Zweite Sicherung außerhalb des PCs</span></li>
+          <li><span class="code">S1</span><span>Unreal-Projekt anlegen, Claude bedient den Editor mit</span></li>
+          <li><span class="code">S2</span><span>3D-Weg testen: eine eigene Figur ins Spiel bringen und bewegen</span></li>
+          <li><span class="code">S3</span><span>Erster spielbarer Prototyp: ein kleines Dorf zum Herumlaufen und Bauen</span></li>
+          <li><span class="code">S3b</span><span>Freunde testen lassen: Macht der Kern Spaß?</span></li>
+          <li><span class="code">S4</span><span>Spielregeln ausbauen: Kampf, Herstellen, Bauen, Gegner</span></li>
+          <li><span class="code">S5</span><span>Welt, Figuren und Inhalte</span></li>
+          <li><span class="code">S6</span><span>Ton, Menüs, Speichern</span></li>
+          <li><span class="code">S7</span><span>Testen, Fehler beheben, flüssig machen</span></li>
+          <li><span class="code">S8</span><span>Veröffentlichen, falls wir das wollen</span></li>
+        </ol>
+        <p class="muted" style="margin-top:14px">Kein Zeitdruck. Lieber klein und mit vielen Details als groß und halb fertig.</p>
+      </details>
+    </section>
+
+    <section class="reveal">
+      <span class="label">Woran wir gerade arbeiten</span>
+      <h2>Diese Woche am Feuer</h2>
+      <div class="cards">
+        <div class="card"><span class="chip">LÄUFT</span><h3>Der Name des Spiels</h3><p>Vier Vorschläge, eigene Ideen sind willkommen.</p></div>
+        <div class="card"><span class="chip">LÄUFT</span><h3>Diese Seite</h3><p>Damit alle sehen, wo wir stehen, und mitmachen können.</p></div>
+        <div class="card"><span class="chip decide">ENTSCHEIDEN</span><h3>Graben &amp; Koop</h3><p>Zwei Technik-Recherchen sind fertig. Die Empfehlungen werden jetzt gemeinsam besprochen.</p></div>
+        <div class="card"><span class="chip next">ALS NÄCHSTES</span><h3>Zweite Sicherung</h3><p>Muss stehen, bevor das Unreal-Projekt angelegt wird.</p></div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <span class="label">Eckdaten</span>
+      <h2>Was schon feststeht</h2>
+      <dl class="facts">
+        <div><dt>Spieler</dt><dd>Koop für 8, Ziel bis 10. Jeder spielt am eigenen PC, einer ist Gastgeber.</dd></div>
+        <div><dt>Gerät und Alter</dt><dd>Windows-PC, ab 18. Grafik-Stufen, damit es auch auf normalen PCs läuft.</dd></div>
+        <div><dt>Sicht</dt><dd>Ich-Sicht und Third Person, jederzeit umschaltbar.</dd></div>
+        <div><dt>Ort</dt><dd>Deutschland, Start in einem Dorf auf dem Land. Die Welt ist fest, nicht jedes Mal zufällig.</dd></div>
+        <div><dt>Schwerpunkt</dt><dd>Bauen, Herstellen, Überleben, Erkunden, Besserwerden. Kämpfen gehört dazu.</dd></div>
+        <div><dt>Bauen</dt><dd>Teile rasten sauber ein. Ein Bauplan zeigt, was fehlt, alle bringen Material. Abbauen gibt alles zurück.</dd></div>
+        <div><dt>Graben</dt><dd>Burggraben ums Haus und Tunnel. Empfehlung: in vorbereiteten Grabungszonen, noch nicht entschieden.</dd></div>
+        <div><dt>Sterben</dt><dd>Kein Drama: Mitspieler helfen auf, sonst Aufwachen in der Basis. Fähigkeiten bleiben.</dd></div>
+        <div><dt>Ziel</dt><dd>Eher endlos. Es gibt einen Endboss und ein verstecktes zweites Ende.</dd></div>
+      </dl>
+    </section>
+
+    <section class="reveal join">
+      <span class="label">Mitmachen</span>
+      <h2>So kannst du mitmachen</h2>
+      <ol>
+        <li><strong>Ideen und Namensvorschläge schicken.</strong> Einfach direkt an uns, gern als kurze Nachricht.</li>
+        <li><strong>Fest einsteigen.</strong> Sag Bescheid, dann bekommst du Zugang zu unserer internen Aufgabentafel. Dort kannst du Aufgaben übernehmen und abhaken.</li>
+        <li><strong>Mit Claude Code mitarbeiten.</strong> Wer selbst mit Claude arbeitet, bekommt auf Anfrage Zugang zum gemeinsamen Wissensordner mit Spielidee, Story und Recherchen.</li>
+        <li><strong>Später testen.</strong> Sobald der erste Prototyp läuft (Stufe S3b), suchen wir Testspieler.</li>
+      </ol>
+      <p class="note">Gebraucht wird später Hilfe bei: Ideen und Story, Welt und Level, 3D-Modellen, Programmieren, Ton und Testen.</p>
+    </section>
+  </div>
+
+  <!-- GALERIE -->
+  <div class="panel" id="p-galerie" hidden>
+    <section class="reveal">
+      <span class="label">Galerie</span>
+      <h2>Bilder aus der Werkstatt</h2>
+      <p class="lead">Hier erscheinen Konzeptbilder und später Bilder aus dem Spiel. Ein Klick vergrößert das Bild, am Handy wischst du zum nächsten.</p>
+    </section>
+    <!-- Bilder so eintragen (nur freigegebene, verkleinert, ohne EXIF):
+         <figure><button type="button"><img src="bilder/name.webp" alt="Kurze Beschreibung" loading="lazy" width="1600" height="900"></button><figcaption>Bildunterschrift</figcaption></figure> -->
+    <div class="gallery" id="gallery"></div>
+    <div class="empty" id="gallery-empty">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#a8a294" stroke-width="2" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="3"/><circle cx="22" cy="26" r="5"/><path d="M6 46 L24 34 L36 42 L46 34 L58 44"/></svg>
+      <strong>Die ersten Bilder kommen bald.</strong>
+      <span>Wir zeigen nur Bilder, die wir selbst gemacht und freigegeben haben.</span>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="panel" id="p-story" hidden>
+    <section class="reveal">
+      <span class="label">Story · Entwurf</span>
+      <h2>Die Welt nach der Seuche</h2>
+      <p class="lead">Das ist der Stand der Geschichte. Sie wächst noch.</p>
+    </section>
+    <div class="story">
+      <article class="reveal"><span class="label">Was passiert ist</span><h3>Eine Seuche, die sich Zeit ließ</h3><p>Eine geheimnisvolle Seuche hat die Welt verändert. Sie begann weit weg. Die Menschen haben sich lange gewehrt, und es hat Jahrzehnte gedauert, bis sie in Deutschland ankam. Die meisten Menschen sind inzwischen tot oder befallen. Nur wenige wurden verschont.</p></article>
+      <article class="reveal"><span class="label">Wo du aufwachst</span><h3>Das Dorf am Rand</h3><p>Du wachst auf dem Land auf, in einem Dorf. Hier kam die Seuche zuletzt an, deshalb ist noch vieles erhalten. Je weiter man in Richtung Ursprung zieht, desto länger ist alles verlassen: Häuser verfallen, Straßen wachsen zu, und die Gegner werden gefährlicher.</p></article>
+      <blockquote class="reveal">Wer geschickte Hände hat, erinnert sich vielleicht irgendwann, dass er Mechaniker war.</blockquote>
+      <article class="reveal"><span class="label">Wer du bist</span><h3>Ohne Erinnerung</h3><p>Du weißt nicht mehr, wer du früher warst. Es gibt acht feste Charaktere, jeder mit eigenen Grundstärken. Erinnerungen kommen beim Tun zurück: Wer geschickte Hände hat, erinnert sich vielleicht irgendwann, dass er Mechaniker war, und ein neuer Fähigkeitszweig öffnet sich. Wer viel trägt, wird stärker. Wer viel läuft, hält länger durch.</p></article>
+      <article class="reveal"><span class="label">Die Gegner</span><h3>Was der Lärm anlockt</h3><p>Befallene merken zuerst nichts. Über sehr lange Zeit werden sie stärker und verändern sich, bis hin zu Riesen-Zombies. Auch Tiere sind betroffen. Lärm lockt sie an: eine aufgebrochene Supermarkt-Tür, eine laute Maschine, ein lauter Bau. Dann kommen Horden in Wellen, und man verteidigt die Basis von oben.</p></article>
+      <article class="reveal"><span class="label">Andere Überlebende</span><h3>Vertrauen ist selten</h3><p>Man trifft immer wieder Überlebende. Ob sie gut oder schlecht sind, weiß man nicht, und sie misstrauen dir genauso. Wer ihr Vertrauen gewinnt, kann sie in die Basis holen. Dort helfen sie mit besonderen Fähigkeiten.</p></article>
+      <article class="reveal"><span class="label">Das Ende</span><h3>Und danach?</h3><p>Es gibt einen Endboss. Danach kann man weiterspielen. Wer genau hinsieht, findet noch ein zweites, verstecktes Ende.</p></article>
+      <p class="secret reveal">Woher die Seuche kommt, warum manche verschont bleiben und was hinter dem versteckten Ende steckt, bleibt hier absichtlich offen.</p>
+    </div>
+  </div>
+
+  <!-- KI-PC -->
+  <div class="panel" id="p-ki-pc" hidden>
+    <section class="reveal">
+      <span class="label">Die Werkstatt</span>
+      <h2>Womit wir das Spiel bauen</h2>
+      <p class="lead">Ein eigener PC mit lokaler KI hilft beim Spiel. Vieles läuft direkt auf dem Rechner, ohne Cloud.</p>
+    </section>
+    <div class="two reveal">
+      <div class="card">
+        <span class="label">Stand KI-PC</span>
+        <h3>Die Werkstatt läuft</h3>
+        <div class="meter-label"><span>Ausbau-Phasen</span><span>6 von 6 fertig, Kleinigkeiten offen</span></div>
+        <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6" aria-label="Ausbau-Phasen"><span style="width:100%"></span></div>
+      </div>
+      <div class="card">
+        <span class="label">Was er kann</span>
+        <ul>
+          <li>Lokale KI für Code-Grundgerüste, Texte und Erklärungen.</li>
+          <li>Bild-Werkstatt: Konzeptbilder, Texturen, Bearbeiten, Hochskalieren bis 4K.</li>
+          <li>Videos aus Text oder Bild, bis Full HD.</li>
+          <li>Eine Sammlung guter Bild-Prompts mit Vorschaubildern.</li>
+          <li>Ein Modell-Check, der neue KI-Modelle und Updates meldet.</li>
+          <li>Bedienung auch vom Handy aus.</li>
+        </ul>
+      </div>
+    </div>
+    <section class="reveal">
+      <span class="label">Werkzeuge fürs Spiel</span>
+      <dl class="facts">
+        <div><dt>Spiel-Engine</dt><dd>Unreal Engine 5.8, Spiellogik in C++</dd></div>
+        <div><dt>3D</dt><dd>Blender, eigene Figuren und Zombies</dd></div>
+        <div><dt>Programmieren</dt><dd>Claude und Codex, dazu die lokale KI</dd></div>
+        <div><dt>Regel</dt><dd>Ins Spiel kommen nur KI-Modelle und Inhalte mit gewerblicher Lizenz.</dd></div>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>Ein Hobby-Projekt unter Freunden. Den Stand auf dieser Seite pflegen wir mit Hilfe von Claude.</span>
+  <span>Diese Seite lädt nichts von fremden Servern, setzt keine Cookies und zählt keine Besucher.</span>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Bild groß ansehen">
+  <img id="lb-img" alt="">
+  <div class="cap" id="lb-cap"></div>
+  <button class="lb-btn lb-close" type="button" aria-label="Schließen">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Vorheriges Bild">‹</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Nächstes Bild">›</button>
+</div>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<script>
+(function(){
+  document.documentElement.classList.remove("no-js");
+  var $=function(s){return document.querySelector(s)};
+
+  /* Reiter */
+  var TABS=["uebersicht","galerie","story","ki-pc"];
+  function show(){
+    var name=(location.hash||"").slice(1);
+    if(TABS.indexOf(name)<0)name="uebersicht";
+    TABS.forEach(function(t){$("#p-"+t).hidden=(t!==name)});
+    document.querySelectorAll("nav.tabs a").forEach(function(a){
+      if(a.dataset.tab===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+    observe();
+  }
+  window.addEventListener("hashchange",function(){show();var n=$("nav.tabs");window.scrollTo({top:n.offsetTop,behavior:"auto"})});
+
+  /* Sanftes Einblenden */
+  var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12}):null;
+  function observe(){document.querySelectorAll(".reveal:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")})}
+  show();
+
+  /* Galerie mit Leuchtkasten */
+  var figs=[].slice.call(document.querySelectorAll("#gallery figure"));
+  $("#gallery-empty").hidden=figs.length>0;
+  var lb=$("#lightbox"),img=$("#lb-img"),cap=$("#lb-cap"),i=0,last=null;
+  function open(n){i=(n+figs.length)%figs.length;var f=figs[i],im=f.querySelector("img");
+    img.src=im.src;img.alt=im.alt;cap.textContent=(f.querySelector("figcaption")||{}).textContent||"";
+    lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".lb-close").focus()}
+  function close(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus()}
+  figs.forEach(function(f,n){f.querySelector("button").addEventListener("click",function(){last=this;open(n)})});
+  lb.querySelector(".lb-close").addEventListener("click",close);
+  lb.querySelector(".lb-prev").addEventListener("click",function(){open(i-1)});
+  lb.querySelector(".lb-next").addEventListener("click",function(){open(i+1)});
+  lb.addEventListener("click",function(e){if(e.target===lb)close()});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;
+    if(e.key==="Escape")close();else if(e.key==="ArrowLeft")open(i-1);else if(e.key==="ArrowRight")open(i+1)});
+  var x0=null;
+  lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50)open(dx<0?i+1:i-1);x0=null});
+})();
+</script>
+</body>
+</html>
