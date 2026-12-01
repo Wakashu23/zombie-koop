@@ -162,3 +162,9 @@ footer{max-width:var(--wide);margin:40px auto 0;padding:26px 6vw 48px;border-top
   .reveal{opacity:1;transform:none;transition:none}
   .gallery img{transition:none}
 }
+
+/* Kopfbild (Konzeptbild): ersetzt die gezeichnete Landschaft */
+.hero .photo{position:absolute;inset:0;background:#0b0e0d url(bilder/hero.webp) 62% 30%/cover no-repeat}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,10,.78) 0%,rgba(8,10,10,.35) 48%,rgba(8,10,10,0) 70%),linear-gradient(0deg,rgba(8,10,10,.85) 0%,rgba(8,10,10,0) 45%)}
+.hero.has-photo .sun,.hero.has-photo svg.sky,.hero.has-photo svg.land,.hero.has-photo svg.baum,.hero.has-photo::before{display:none}
+@media (max-width:700px){.hero .photo{background-position:66% 20%}.hero .photo::after{background:linear-gradient(0deg,rgba(8,10,10,.92) 0%,rgba(8,10,10,.5) 55%,rgba(8,10,10,.1) 100%)}}
