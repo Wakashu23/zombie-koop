@@ -179,7 +179,7 @@
 
 <footer>
   <p>Ein Hobby-Projekt unter Freunden. Den Stand auf dieser Seite pflegen wir mit Hilfe von Claude.</p>
-  <p>Diese Seite lädt nichts von fremden Servern, setzt keine Cookies und zählt keine Besucher.</p>
+  <p>Diese Seite setzt keine Cookies. Damit wir sehen, wie viele Leute vorbeischauen, zählen wir Besuche mit <a href="https://www.goatcounter.com/">GoatCounter</a>: ohne Cookies, ohne Speichern der IP-Adresse und ohne Daten, die auf dich als Person schließen lassen. Sonst lädt die Seite nichts von fremden Servern.</p>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Bild groß ansehen">
@@ -233,5 +233,11 @@
     if(Math.abs(dx)>50)open(dx<0?i+1:i-1);x0=null});
 })();
 </script>
+<!-- Besucherzähler (GoatCounter, ohne Cookies). Reiter zählen als eigene Seiten, z. B. /zombie-koop/#galerie -->
+<script>
+window.goatcounter={path:function(p){return location.pathname+location.hash}};
+window.addEventListener("hashchange",function(){if(window.goatcounter.count)window.goatcounter.count()});
+</script>
+<script data-goatcounter="https://wakashu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

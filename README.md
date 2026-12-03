@@ -33,5 +33,5 @@ Kein Baukasten-Programm, keine Bibliotheken. Einfach die Dateien bearbeiten.
 - **Commits nur mit anonymer GitHub-Adresse** (`<Zahl>+<Name>@users.noreply.github.com`), nie mit der eigenen E-Mail.
 - Keine Fotos von echten Häusern, Hausnummern, Kennzeichen oder Personen.
 - Keine Story-Spoiler (Herkunft der Seuche, warum manche verschont bleiben, was hinter dem versteckten Ende steckt).
-- Keine fremden Dienste: keine Google Fonts, keine Statistik, keine eingebetteten Videos, keine Cookies, kein Kontaktformular, keine Dateien von fremden Servern.
+- Keine fremden Dienste: keine Google Fonts, keine eingebetteten Videos, keine Cookies, kein Kontaktformular, keine Dateien von fremden Servern. **Einzige Ausnahme (entschieden 03.12.2026):** der Besucherzähler GoatCounter (ohne Cookies, speichert keine IP-Adressen), eingebunden ganz unten in `index.html`, mit Hinweis im Fußbereich. Übersicht: https://wakashu.goatcounter.com
 - Bilder: nur freigegebene, höchstens 1920 Pixel breit, möglichst unter 300 KB, `.webp` oder `.jpg`, Fotodaten (EXIF) entfernt, mit Alternativtext (`alt`).
