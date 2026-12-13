@@ -12,16 +12,16 @@
 
 :root{
   /* Größenleiste: nur diese Stufen verwenden. Wachsen mit der Breite, klein nie unter 14 px. */
-  --s-klein: clamp(14px, 13.2px + .2vw, 15px);    /* Hinweise, Beschriftungen, Markierungen */
-  --s-text:  clamp(17px, 16.2px + .25vw, 18.5px); /* Fließtext */
-  --s-h3:    clamp(20px, 18px + .5vw, 24px);      /* kleine Überschriften */
-  --s-h2:    clamp(28px, 22px + 1.6vw, 44px);     /* Abschnitte */
+  --s-klein: clamp(15px, 13.5px + .3vw, 17.5px);    /* Hinweise, Beschriftungen, Markierungen */
+  --s-text:  clamp(17px, 15.5px + .4vw, 21px); /* Fließtext */
+  --s-h3:    clamp(20px, 17px + .65vw, 28px);      /* kleine Überschriften */
+  --s-h2:    clamp(28px, 20px + 1.9vw, 54px);     /* Abschnitte */
   --s-h1:    clamp(40px, 22px + 3.4vw, 68px);     /* Titel oben */
   --s-story: calc(var(--s-text) * 1.18);          /* Erzähltext */
 
   /* Abstände: vier Stufen */
   --raum-1: 8px; --raum-2: 16px; --raum-3: 32px; --raum-4: clamp(64px, 8vw, 120px);
-  --mass: 62ch;
+  --mass: 68ch;
 
   /* Farben aus dem Kopfbild */
   --bg:#071114; --line:#1c3238; --text:#dde7e9; --text-2:#c9d6d9; --muted:#9db2b7; --dim:#58737a;
@@ -73,10 +73,10 @@ nav.tabs{position:sticky;top:0;z-index:10;display:flex;justify-content:center;fl
 nav.tabs a{padding:14px 18px;font-size:var(--s-klein);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
 nav.tabs a:hover{color:var(--text)}
 nav.tabs a[aria-current="page"]{color:var(--text);box-shadow:inset 0 -2px var(--cyan)}
-@media (max-width:420px){nav.tabs a{padding:13px 11px}}
+@media (max-width:700px){nav.tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}nav.tabs a{padding:13px 12px;white-space:nowrap;flex:none}}
 
 /* ---------- Inhalt ---------- */
-main{max-width:1080px;margin:0 auto;padding:var(--raum-4) 6vw}
+main{max-width:1360px;margin:0 auto;padding:var(--raum-4) 6vw}
 .panel{display:grid;gap:var(--raum-4)}
 .panel[hidden]{display:none}
 section{display:grid;gap:var(--raum-2);align-content:start}
@@ -122,7 +122,7 @@ section{display:grid;gap:var(--raum-2);align-content:start}
 .legende span::before{left:2px;top:.35em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* Nachrichten-Formular */
-.nachricht{display:grid;gap:var(--raum-2);max-width:var(--mass);margin-top:var(--raum-3);padding-top:var(--raum-3);border-top:1px solid var(--line)}
+.nachricht{display:grid;gap:var(--raum-2);max-width:var(--mass);margin-top:var(--raum-2)}
 .nachricht label{display:grid;gap:6px;font-size:var(--s-klein);font-weight:600;color:var(--text-2)}
 .nachricht label i{font-style:normal;font-weight:400;color:var(--muted)}
 .nachricht input,.nachricht textarea{font:inherit;font-size:var(--s-text);font-weight:400;color:var(--text);background:#0b181c;border:1px solid var(--line);padding:10px 12px;border-radius:2px}
@@ -130,6 +130,10 @@ section{display:grid;gap:var(--raum-2);align-content:start}
 .nachricht button{justify-self:start;font:600 var(--s-klein)/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#041014;background:var(--cyan);border:0;padding:14px 22px;cursor:pointer}
 .nachricht button:disabled{opacity:.6;cursor:wait}
 .formstatus{min-height:1.4em;color:var(--cyan)}
+.mehr{font-weight:600;color:var(--cyan);text-decoration:none}
+.mehr:hover{text-decoration:underline}
+.knopf{display:inline-block;font:600 var(--s-klein)/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#041014;background:var(--cyan);padding:14px 22px;text-decoration:none}
+.knopf:hover{background:#8adbe3}
 details.more{border-top:1px solid var(--line);padding-top:var(--raum-2);max-width:860px}
 details.more summary{cursor:pointer;font-size:var(--s-klein);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
 .road{display:grid;gap:var(--raum-1);margin:var(--raum-2) 0}

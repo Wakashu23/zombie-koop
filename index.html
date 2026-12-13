@@ -7,7 +7,7 @@
 <meta name="description" content="What Remains: Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Ein Hobby-Spiel in Arbeit.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#071114">
-<link rel="stylesheet" href="style.css?v=20261213c">
+<link rel="stylesheet" href="style.css?v=20261213e">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -18,14 +18,17 @@
     <p class="kicker">Ein Hobby-Spiel · in Arbeit</p>
     <p class="claim">Jahrzehnte danach. Ein Dorf. Und wir.</p>
     <p class="intro">Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Gebaut mit Unreal Engine 5.8, Claude hilft beim Programmieren.</p>
+    <p><a class="knopf" href="#mitmachen">Schreib uns</a></p>
     <p class="stand">Stand 13.12.2026 · Der Name steht: What Remains.</p>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Bereiche der Seite">
   <a href="#uebersicht" data-tab="uebersicht">Übersicht</a>
+  <a href="#weg" data-tab="weg">Weg</a>
   <a href="#galerie" data-tab="galerie">Galerie</a>
   <a href="#story" data-tab="story">Story</a>
+  <a href="#mitmachen" data-tab="mitmachen">Mitmachen</a>
   <a href="#ki-pc" data-tab="ki-pc">KI-PC</a>
 </nav>
 
@@ -49,7 +52,30 @@
         <li><b>S8</b><span>Veröffentlichen?</span></li>
       </ol>
       <p class="note"><strong>Konzept, Projekt und erste Figur sind fertig.</strong> Das Spiel läuft schon: Man kann als eigene Spielerin durch das Dorf und den Wald laufen, zu zweit über das Netz, und Dinge einsammeln. Jetzt bauen wir das Dorf zum ersten spielbaren Prototyp aus.</p>
-      <h3 class="pfad-titel">Der Weg im Detail</h3>
+      <p><a class="mehr" href="#weg">Alle Schritte genau ansehen →</a></p>
+    </section>
+
+    <section class="reveal">
+      <p class="kicker">Woran wir gerade arbeiten</p>
+      <h2>Diese Woche</h2>
+      <!-- Markierung: tag = läuft, tag signal = entscheiden, tag leise = als Nächstes -->
+      <ol class="log">
+        <li><span class="tag">läuft</span><p><strong>Das Dorf.</strong> Ein fränkisches Bauerndorf mit krummen Straßen, Höfen, Kirche, Wirtshaus und Tankstelle. 24 Haustypen sind gebaut, alle begehbar, manche mit Keller und Dachboden. Das erste echte Haus steht schon im Dorf, die anderen ersetzen nach und nach die grauen Platzhalter.</p></li>
+        <li><span class="tag">läuft</span><p><strong>Wald, Wasser und Tiere.</strong> Rund ums Dorf wachsen Mischwald und Kiefernforst mit fast 2.000 Bäumen, die im Wind wehen. Dazu Unterholz, über 160 umgestürzte Bäume, Wiesen mit Blumen, verwilderte Gärten, ein Weiher mit Schilf und Seerosen, kleine Bäche und Sümpfe. Rehe, Hirsche, Füchse, Rotkehlchen, Krähen und Schmetterlinge sind unterwegs, im Dorf wartet ein Hund.</p></li>
+        <li><span class="tag">läuft</span><p><strong>Einsammeln.</strong> Mit der Taste E hebst du Dinge auf und packst sie in den Rucksack. Der trägt bis zu 30 kg, danach wird es zu schwer.</p></li>
+        <li><span class="tag">fertig</span><p><strong>Unsere Spielerin.</strong> Die erste eigene Spielfigur ist im Spiel: schwarze Lederjacke mit Fellkragen, Cargohose, Stiefel. Die Jacke ist selbst entworfen und gebaut.</p></li>
+        <li><span class="tag">fertig</span><p><strong>Zu zweit spielen.</strong> Einer ist Gastgeber, der andere kommt übers Netz dazu. Der erste Test zu zweit im Dorf läuft flüssig.</p></li>
+        <li><span class="tag leise">als Nächstes</span><p><strong>Straßen und Bach im Dorf</strong>, danach die übrigen Häuser. Später unsere eigene Basis: ein Haus, das ihr ausbauen und verteidigen könnt.</p></li>
+      </ol>
+      <p><a class="mehr" href="#mitmachen">Ideen oder Fragen? Schreib uns →</a></p>
+    </section>
+  </div>
+
+  <!-- WEG -->
+  <div class="panel" id="p-weg" hidden>
+    <section class="reveal">
+      <p class="kicker">Der Weg im Detail</p>
+      <h2>Was fertig ist und was noch kommt</h2>
       <div class="pfad">
         <section class="stufe done">
           <h4><b>S0</b> Idee &amp; Konzept <em>fertig</em></h4>
@@ -96,20 +122,6 @@
     </section>
 
     <section class="reveal">
-      <p class="kicker">Woran wir gerade arbeiten</p>
-      <h2>Diese Woche</h2>
-      <!-- Markierung: tag = läuft, tag signal = entscheiden, tag leise = als Nächstes -->
-      <ol class="log">
-        <li><span class="tag">läuft</span><p><strong>Das Dorf.</strong> Ein fränkisches Bauerndorf mit krummen Straßen, Höfen, Kirche, Wirtshaus und Tankstelle. 24 Haustypen sind gebaut, alle begehbar, manche mit Keller und Dachboden. Das erste echte Haus steht schon im Dorf, die anderen ersetzen nach und nach die grauen Platzhalter.</p></li>
-        <li><span class="tag">läuft</span><p><strong>Wald, Wasser und Tiere.</strong> Rund ums Dorf wachsen Mischwald und Kiefernforst mit fast 2.000 Bäumen, die im Wind wehen. Dazu Unterholz, über 160 umgestürzte Bäume, Wiesen mit Blumen, verwilderte Gärten, ein Weiher mit Schilf und Seerosen, kleine Bäche und Sümpfe. Rehe, Hirsche, Füchse, Rotkehlchen, Krähen und Schmetterlinge sind unterwegs, im Dorf wartet ein Hund.</p></li>
-        <li><span class="tag">läuft</span><p><strong>Einsammeln.</strong> Mit der Taste E hebst du Dinge auf und packst sie in den Rucksack. Der trägt bis zu 30 kg, danach wird es zu schwer.</p></li>
-        <li><span class="tag">fertig</span><p><strong>Unsere Spielerin.</strong> Die erste eigene Spielfigur ist im Spiel: schwarze Lederjacke mit Fellkragen, Cargohose, Stiefel. Die Jacke ist selbst entworfen und gebaut.</p></li>
-        <li><span class="tag">fertig</span><p><strong>Zu zweit spielen.</strong> Einer ist Gastgeber, der andere kommt übers Netz dazu. Der erste Test zu zweit im Dorf läuft flüssig.</p></li>
-        <li><span class="tag leise">als Nächstes</span><p><strong>Straßen und Bach im Dorf</strong>, danach die übrigen Häuser. Später unsere eigene Basis: ein Haus, das ihr ausbauen und verteidigen könnt.</p></li>
-      </ol>
-    </section>
-
-    <section class="reveal">
       <p class="kicker">Eckdaten</p>
       <h2>Was bisher geplant ist</h2>
       <dl class="facts">
@@ -125,19 +137,10 @@
         <div><dt>Ziel</dt><dd>Eher endlos. Es gibt einen Endboss und ein verstecktes zweites Ende.</dd></div>
       </dl>
     </section>
+  </div>
 
-    <section class="reveal">
-      <p class="kicker">Wer dabei ist</p>
-      <h2>Das Team</h2>
-      <p class="lead">Wir sind vier Freunde, die in ihrer Freizeit an dem Spiel bauen. Jeder hat seinen Bereich:</p>
-      <dl class="facts">
-        <div><dt>Spielidee und Natur</dt><dd>Idee und Leitung, Spielfiguren, Wald, Tiere und Programmieren mit Claude.</dd></div>
-        <div><dt>Dorf und Gebäude</dt><dd>Straßen, Häuser, Höfe, Zäune und alles, was im Dorf steht. Dazu der Spiel-Server.</dd></div>
-        <div><dt>Planung und Story</dt><dd>Behält die Aufgaben im Blick und hilft bei Geschichte und Spielmodi.</dd></div>
-        <div><dt>Fehlersuche und Sicherheit</dt><dd>Findet Fehler und sorgt dafür, dass Server und Koop sicher sind.</dd></div>
-      </dl>
-    </section>
-
+  <!-- MITMACHEN -->
+  <div class="panel" id="p-mitmachen" hidden>
     <section class="reveal join">
       <p class="kicker">Mitmachen</p>
       <h2>So kannst du mitmachen</h2>
@@ -161,6 +164,18 @@
         <p class="formstatus" id="formstatus" role="status" aria-live="polite"></p>
         <p class="note">Deine Nachricht geht über den Dienst Web3Forms (Server in den USA, speichert Nachrichten nicht) per E-Mail an uns. Wir nutzen sie nur, um zu lesen und zu antworten.</p>
       </form>
+    </section>
+
+    <section class="reveal">
+      <p class="kicker">Wer dabei ist</p>
+      <h2>Das Team</h2>
+      <p class="lead">Wir sind vier Freunde, die in ihrer Freizeit an dem Spiel bauen. Jeder hat seinen Bereich:</p>
+      <dl class="facts">
+        <div><dt>Spielidee und Natur</dt><dd>Idee und Leitung, Spielfiguren, Wald, Tiere und Programmieren mit Claude.</dd></div>
+        <div><dt>Dorf und Gebäude</dt><dd>Straßen, Häuser, Höfe, Zäune und alles, was im Dorf steht. Dazu der Spiel-Server.</dd></div>
+        <div><dt>Planung und Story</dt><dd>Behält die Aufgaben im Blick und hilft bei Geschichte und Spielmodi.</dd></div>
+        <div><dt>Fehlersuche und Sicherheit</dt><dd>Findet Fehler und sorgt dafür, dass Server und Koop sicher sind.</dd></div>
+      </dl>
     </section>
   </div>
 
@@ -276,7 +291,7 @@
   var $=function(s){return document.querySelector(s)};
 
   /* Reiter */
-  var TABS=["uebersicht","galerie","story","ki-pc"];
+  var TABS=["uebersicht","weg","galerie","story","mitmachen","ki-pc"];
   function show(){
     var name=(location.hash||"").slice(1);
     if(TABS.indexOf(name)<0)name="uebersicht";
