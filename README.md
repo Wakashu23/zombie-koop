@@ -8,7 +8,7 @@ Veröffentlicht wird sie über GitHub Pages. Das schaltet der Projektinhaber fre
 ## Dateien
 | Datei/Ordner | Inhalt |
 |---|---|
-| `index.html` | die ganze Seite mit vier Reitern: Übersicht, Galerie, Story, KI-PC |
+| `index.html` | die ganze Seite mit sechs Reitern: Übersicht, Weg, Galerie, Story, Mitmachen (mit Formular „Schreib uns“), KI-PC |
 | `style.css` | Aussehen (Richtung „Neonregen“, seit 01.12.2026) |
 | `bilder/` | `logo-4k.webp` (Logo oben, 4K), `screenshots/` (Bilder aus dem Spiel für Galerie und Kopfbild, das Logo ist das große Titelbild oben) |
 | `schriften/` | „Barlow Condensed“ (Überschriften: `kopf.woff2`), „Source Sans 3“ (Text: `text.woff2`, `text-fett.woff2`), „Cormorant Garamond“ (Story: `titel.woff2`, `titel-kursiv.woff2`). Alle SIL Open Font License 1.1, Lizenztexte liegen daneben. Quelle: Fontsource. |
@@ -33,6 +33,6 @@ Kein Baukasten-Programm, keine Bibliotheken. Einfach die Dateien bearbeiten.
 - **Commits nur mit anonymer GitHub-Adresse** (`<Zahl>+<Name>@users.noreply.github.com`), nie mit der eigenen E-Mail.
 - Keine Fotos von echten Häusern, Hausnummern, Kennzeichen oder Personen.
 - Keine Story-Spoiler (Herkunft der Seuche, warum manche verschont bleiben, was hinter dem versteckten Ende steckt).
-- Keine fremden Dienste: keine Google Fonts, keine eingebetteten Videos, keine Cookies, kein Kontaktformular, keine Dateien von fremden Servern. **Einzige Ausnahme (entschieden 03.12.2026):** der Besucherzähler GoatCounter (ohne Cookies, speichert keine IP-Adressen), eingebunden ganz unten in `index.html`, mit Hinweis im Fußbereich. Übersicht: https://wakashu.goatcounter.com
+- Keine fremden Dienste: keine Google Fonts, keine eingebetteten Videos, keine Cookies, keine Dateien von fremden Servern. **Ausnahme (entschieden 03.12.2026):** der Besucherzähler GoatCounter (ohne Cookies, speichert keine IP-Adressen), eingebunden ganz unten in `index.html`, mit Hinweis im Fußbereich. Übersicht: https://wakashu.goatcounter.com
 - **Zweite Ausnahme (13.12.2026):** Formular „Schreib uns“ über Web3Forms (kostenlos, 250 Nachrichten/Monat). Der Schlüssel `access_key` in `index.html` ist öffentlich und darf dort stehen; die Empfängeradresse steht nicht auf der Seite. Hinweis im Fußbereich.
 - Bilder: nur freigegebene, höchstens 1920 Pixel breit, möglichst unter 300 KB, `.webp` oder `.jpg`, Fotodaten (EXIF) entfernt, mit Alternativtext (`alt`).
