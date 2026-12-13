@@ -55,9 +55,9 @@ h3{font-size:var(--s-h3)}
 
 /* ---------- Kopfbereich ---------- */
 .hero{position:relative;min-height:86vh;min-height:86svh;display:grid;align-items:end;overflow:hidden;background:var(--bg)}
-.hero .photo{position:absolute;inset:0;background:url("bilder/hero.webp") 78% 28%/cover no-repeat}
+.hero .photo{position:absolute;inset:0;background:url("bilder/screenshots/sumpf_forst.webp") 60% 40%/cover no-repeat;filter:saturate(.75) brightness(.7)}
 .hero .photo::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(7,17,20,.85) 0%,rgba(7,17,20,.4) 50%,rgba(7,17,20,0) 75%),
+  background:linear-gradient(90deg,rgba(7,17,20,.9) 0%,rgba(7,17,20,.55) 50%,rgba(7,17,20,.15) 80%),
              linear-gradient(0deg,var(--bg) 0%,rgba(7,17,20,0) 40%)}
 .hero-text{position:relative;z-index:2;display:grid;gap:var(--raum-2);padding:0 6vw 12vh;max-width:min(600px,46vw)}
 .hero h1{font-size:var(--s-h1);line-height:.98}
