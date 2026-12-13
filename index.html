@@ -7,7 +7,7 @@
 <meta name="description" content="What Remains: Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Ein Hobby-Spiel in Arbeit.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#071114">
-<link rel="stylesheet" href="style.css?v=20261213b">
+<link rel="stylesheet" href="style.css?v=20261213c">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -142,12 +142,25 @@
       <p class="kicker">Mitmachen</p>
       <h2>So kannst du mitmachen</h2>
       <ol class="steps">
-        <li><strong>Ideen schicken.</strong> Einfach direkt an uns, gern als kurze Nachricht.</li>
+        <li><strong>Ideen schicken.</strong> Einfach unten ins Feld schreiben und abschicken.</li>
         <li><strong>Fest einsteigen.</strong> Sag Bescheid, dann bekommst du Zugang zu unserer internen Aufgabentafel. Dort kannst du Aufgaben übernehmen und abhaken.</li>
         <li><strong>Mit Claude Code mitarbeiten.</strong> Wer selbst mit Claude arbeitet, bekommt auf Anfrage Zugang zum gemeinsamen Wissensordner mit Spielidee, Story und Recherchen.</li>
         <li><strong>Später testen.</strong> Sobald der erste Prototyp läuft (Stufe S3b), suchen wir Testspieler.</li>
       </ol>
       <p class="note">Gebraucht wird später Hilfe bei: Ideen und Story, Welt und Level, 3D-Modellen, Programmieren, Ton und Testen.</p>
+    
+      <form class="nachricht" id="nachricht" action="https://api.web3forms.com/submit" method="POST">
+        <h3>Schreib uns</h3>
+        <input type="hidden" name="access_key" value="cf8e0c6e-f85b-413b-956f-d0b13fa950c7">
+        <input type="hidden" name="subject" value="Neue Nachricht von der What-Remains-Seite">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label><span>Dein Name oder Spitzname <i>(freiwillig)</i></span><input type="text" name="name" maxlength="80" autocomplete="nickname"></label>
+        <label><span>Deine E-Mail, falls du eine Antwort willst <i>(freiwillig)</i></span><input type="email" name="email" maxlength="120" autocomplete="email"></label>
+        <label><span>Deine Nachricht, Idee oder Frage</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+        <button type="submit">Absenden</button>
+        <p class="formstatus" id="formstatus" role="status" aria-live="polite"></p>
+        <p class="note">Deine Nachricht geht über den Dienst Web3Forms (Server in den USA, speichert Nachrichten nicht) per E-Mail an uns. Wir nutzen sie nur, um zu lesen und zu antworten.</p>
+      </form>
     </section>
   </div>
 
@@ -246,7 +259,7 @@
 
 <footer>
   <p>Ein Hobby-Projekt unter Freunden. Den Stand auf dieser Seite pflegen wir mit Hilfe von Claude.</p>
-  <p>Diese Seite setzt keine Cookies. Damit wir sehen, wie viele Leute vorbeischauen, zählen wir Besuche mit <a href="https://www.goatcounter.com/">GoatCounter</a>: ohne Cookies, ohne Speichern der IP-Adresse und ohne Daten, die auf dich als Person schließen lassen. Sonst lädt die Seite nichts von fremden Servern.</p>
+  <p>Diese Seite setzt keine Cookies. Damit wir sehen, wie viele Leute vorbeischauen, zählen wir Besuche mit <a href="https://www.goatcounter.com/">GoatCounter</a>: ohne Cookies, ohne Speichern der IP-Adresse und ohne Daten, die auf dich als Person schließen lassen. Nachrichten aus dem Feld „Schreib uns“ leitet <a href="https://web3forms.com/">Web3Forms</a> per E-Mail an uns weiter, nur wenn du auf „Absenden“ drückst. Sonst lädt die Seite nichts von fremden Servern.</p>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Bild groß ansehen">
@@ -302,6 +315,12 @@
 </script>
 <!-- Besucherzähler (GoatCounter, ohne Cookies). Reiter zählen als eigene Seiten, z. B. /zombie-koop/#galerie -->
 <script>
+// Nachrichten-Formular: ohne Seitenwechsel abschicken
+(function(){var f=document.getElementById("nachricht");if(!f||!window.fetch)return;var st=document.getElementById("formstatus");
+f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button");b.disabled=true;st.textContent="Wird gesendet …";
+fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
+if(d.success){f.reset();st.textContent="Danke! Deine Nachricht ist angekommen.";}else{st.textContent="Das hat leider nicht geklappt. Versuch es später noch einmal.";}
+}).catch(function(){st.textContent="Das hat leider nicht geklappt. Bitte prüf deine Internetverbindung.";}).then(function(){b.disabled=false;});});})();
 window.goatcounter={path:function(p){return location.pathname+location.hash}};
 window.addEventListener("hashchange",function(){if(window.goatcounter.count)window.goatcounter.count()});
 </script>

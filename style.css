@@ -121,6 +121,15 @@ section{display:grid;gap:var(--raum-2);align-content:start}
 .legende span{position:relative;padding-left:22px;margin-right:14px}
 .legende span::before{left:2px;top:.35em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Nachrichten-Formular */
+.nachricht{display:grid;gap:var(--raum-2);max-width:var(--mass);margin-top:var(--raum-3);padding-top:var(--raum-3);border-top:1px solid var(--line)}
+.nachricht label{display:grid;gap:6px;font-size:var(--s-klein);font-weight:600;color:var(--text-2)}
+.nachricht label i{font-style:normal;font-weight:400;color:var(--muted)}
+.nachricht input,.nachricht textarea{font:inherit;font-size:var(--s-text);font-weight:400;color:var(--text);background:#0b181c;border:1px solid var(--line);padding:10px 12px;border-radius:2px}
+.nachricht input:focus,.nachricht textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.nachricht button{justify-self:start;font:600 var(--s-klein)/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#041014;background:var(--cyan);border:0;padding:14px 22px;cursor:pointer}
+.nachricht button:disabled{opacity:.6;cursor:wait}
+.formstatus{min-height:1.4em;color:var(--cyan)}
 details.more{border-top:1px solid var(--line);padding-top:var(--raum-2);max-width:860px}
 details.more summary{cursor:pointer;font-size:var(--s-klein);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
 .road{display:grid;gap:var(--raum-1);margin:var(--raum-2) 0}
