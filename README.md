@@ -10,7 +10,7 @@ Veröffentlicht wird sie über GitHub Pages. Das schaltet der Projektinhaber fre
 |---|---|
 | `index.html` | die ganze Seite mit vier Reitern: Übersicht, Galerie, Story, KI-PC |
 | `style.css` | Aussehen (Richtung „Neonregen“, seit 01.12.2026) |
-| `bilder/` | `logo.webp` (Logo oben), `screenshots/` (Bilder aus dem Spiel für Galerie und Kopfbild, Kopfbild = `sumpf_forst.webp`, in `style.css` bei `.hero .photo`) |
+| `bilder/` | `logo.webp` (Logo oben), `screenshots/` (Bilder aus dem Spiel für Galerie und Kopfbild, das Logo ist das große Titelbild oben) |
 | `schriften/` | „Barlow Condensed“ (Überschriften: `kopf.woff2`), „Source Sans 3“ (Text: `text.woff2`, `text-fett.woff2`), „Cormorant Garamond“ (Story: `titel.woff2`, `titel-kursiv.woff2`). Alle SIL Open Font License 1.1, Lizenztexte liegen daneben. Quelle: Fontsource. |
 
 Kein Baukasten-Programm, keine Bibliotheken. Einfach die Dateien bearbeiten.

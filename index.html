@@ -13,10 +13,9 @@
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="hero">
-  <div class="photo" role="img" aria-label="Ein nebliger Kiefernforst mit Farn und Moos, Sonnenlicht fällt zwischen den Stämmen hindurch. Bild aus dem Spiel."></div>
+  <h1 class="logo"><img src="bilder/logo.webp" alt="What Remains" width="1376" height="768"></h1>
   <div class="hero-text">
     <p class="kicker">Ein Hobby-Spiel · in Arbeit</p>
-    <h1 class="logo"><img src="bilder/logo.webp" alt="What Remains" width="1376" height="768"></h1>
     <p class="claim">Jahrzehnte danach. Ein Dorf. Und wir.</p>
     <p class="intro">Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Gebaut mit Unreal Engine 5.8, Claude hilft beim Programmieren.</p>
     <p class="stand">Stand 13.12.2026 · Der Name steht: What Remains.</p>
@@ -50,23 +49,50 @@
         <li><b>S8</b><span>Veröffentlichen?</span></li>
       </ol>
       <p class="note"><strong>Konzept, Projekt und erste Figur sind fertig.</strong> Das Spiel läuft schon: Man kann als eigene Spielerin durch das Dorf und den Wald laufen, zu zweit über das Netz, und Dinge einsammeln. Jetzt bauen wir das Dorf zum ersten spielbaren Prototyp aus.</p>
-      <details class="more">
-        <summary>Alle Stufen genauer</summary>
-        <ol class="road">
-          <li class="done"><b>S0</b><span><strong>Befragung und Konzept</strong> (fertig): Spielidee festgehalten, Umfang geprüft, ersten Prototyp festgelegt.</span></li>
-          <li class="done"><b>S0b</b><span>Zweite Sicherung außerhalb des PCs (fertig)</span></li>
-          <li class="done"><b>S1</b><span>Unreal-Projekt angelegt, Claude bedient den Editor mit (fertig)</span></li>
-          <li class="done"><b>S2</b><span>Eigene Figur im Spiel, sie läuft und lässt sich steuern (fertig)</span></li>
-          <li class="now"><b>S3</b><span><strong>Erster spielbarer Prototyp</strong> (läuft): ein Dorf zum Herumlaufen, Sammeln und Bauen</span></li>
-          <li><b>S3b</b><span>Freunde testen lassen: Macht der Kern Spaß?</span></li>
-          <li><b>S4</b><span>Spielregeln ausbauen: Kampf, Herstellen, Bauen, Gegner</span></li>
-          <li><b>S5</b><span>Welt, Figuren und Inhalte</span></li>
-          <li><b>S6</b><span>Ton, Menüs, Speichern</span></li>
-          <li><b>S7</b><span>Testen, Fehler beheben, flüssig machen</span></li>
-          <li><b>S8</b><span>Veröffentlichen, falls wir das wollen</span></li>
-        </ol>
-        <p class="note">Kein Zeitdruck. Lieber klein und mit vielen Details als groß und halb fertig.</p>
-      </details>
+      <h3 class="pfad-titel">Der Weg im Detail</h3>
+      <div class="pfad">
+        <section class="stufe done">
+          <h4><b>S0</b> Idee &amp; Konzept <em>fertig</em></h4>
+          <ul><li class="ok"><span class="sr">fertig: </span>Spielidee in neun Befragungsrunden festgehalten</li><li class="ok"><span class="sr">fertig: </span>Konzept, Umfang und erster Prototyp festgelegt</li><li class="ok"><span class="sr">fertig: </span>Name „What Remains“ und Logo</li></ul>
+        </section>
+        <section class="stufe done">
+          <h4><b>S1</b> Projekt anlegen <em>fertig</em></h4>
+          <ul><li class="ok"><span class="sr">fertig: </span>Unreal Engine 5.8, Spiellogik in C++</li><li class="ok"><span class="sr">fertig: </span>Claude kann den Unreal-Editor mitbedienen</li><li class="ok"><span class="sr">fertig: </span>Gemeinsamer Spiel-Server mit nächtlicher Sicherung</li></ul>
+        </section>
+        <section class="stufe done">
+          <h4><b>S2</b> Erste eigene Figur <em>fertig</em></h4>
+          <ul><li class="ok"><span class="sr">fertig: </span>Unsere Spielerin als MetaHuman (sehr echt wirkende Figur)</li><li class="ok"><span class="sr">fertig: </span>Eigene Lederjacke, selbst entworfen und in Blender gebaut</li><li class="ok"><span class="sr">fertig: </span>Laufen, Sprinten, Springen</li></ul>
+        </section>
+        <section class="stufe now">
+          <h4><b>S3</b> Prototyp: das Dorf <em>läuft</em></h4>
+          <ul><li class="ok"><span class="sr">fertig: </span>Zu zweit übers Netz spielen, einer ist Gastgeber</li><li class="ok"><span class="sr">fertig: </span>Einsammeln mit Taste E, Rucksack bis 30 kg</li><li class="ok"><span class="sr">fertig: </span>Natur: Wald, Wiesen, Weiher, Bäche, Sümpfe, Wind</li><li class="ok"><span class="sr">fertig: </span>Tiere: Reh, Hirsch, Fuchs, Vögel, Schmetterlinge</li><li class="ok"><span class="sr">fertig: </span>Dorf: krumme Straßen, Gelände und Bach</li><li class="laeuft"><span class="sr">läuft: </span>24 begehbare Haustypen, sie ziehen nach und nach ins Dorf</li><li class="laeuft"><span class="sr">läuft: </span>Hauptbasis: unser eigenes Haus, steht als Rohbau</li><li class="offen"><span class="sr">offen: </span>Werkbank: Bretter, Barrikaden, Knüppel herstellen</li><li class="offen"><span class="sr">offen: </span>Bauen mit Einrasten: Fundament, Wand, Tür, Treppe</li><li class="offen"><span class="sr">offen: </span>Erste Zombies, die Lärm hören, und eine Welle</li><li class="offen"><span class="sr">offen: </span>Kampf: Knüppel, Leben, Ausdauer, Aufhelfen</li><li class="offen"><span class="sr">offen: </span>Tag und Nacht, die Basis wird gespeichert</li><li class="offen"><span class="sr">offen: </span>Koop über Steam</li></ul>
+        </section>
+        <section class="stufe">
+          <h4><b>S3b</b> Freunde testen</h4>
+          <ul><li class="offen"><span class="sr">offen: </span>Drei Freunde treten bei, bauen zusammen und wehren eine Welle ab</li><li class="offen"><span class="sr">offen: </span>Die wichtigste Frage: Macht das Spiel Spaß?</li></ul>
+        </section>
+        <section class="stufe">
+          <h4><b>S4</b> Spielregeln</h4>
+          <ul><li class="offen"><span class="sr">offen: </span>Hunger und Durst</li><li class="offen"><span class="sr">offen: </span>Fernkampf und Fallen</li><li class="offen"><span class="sr">offen: </span>Werkbank-Stufen, bessere Werkzeuge</li><li class="offen"><span class="sr">offen: </span>Besser werden durch Tun</li><li class="offen"><span class="sr">offen: </span>Mehr Zombie-Arten</li><li class="offen"><span class="sr">offen: </span>Graben: Burggraben und Tunnel</li><li class="offen"><span class="sr">offen: </span>Ich-Sicht und Third Person umschaltbar</li><li class="idee"><span class="sr">Idee: </span>Jagen: Fleisch, Knochen, Fell</li><li class="offen"><span class="sr">offen: </span>Test mit 8 Spielern</li></ul>
+        </section>
+        <section class="stufe">
+          <h4><b>S5</b> Welt &amp; Inhalte</h4>
+          <ul><li class="offen"><span class="sr">offen: </span>Acht feste Charaktere mit eigenen Stärken</li><li class="offen"><span class="sr">offen: </span>Weitere Dörfer und eine Kleinstadt</li><li class="offen"><span class="sr">offen: </span>Größere Gebiete: Je weiter Richtung Ursprung, desto verfallener</li><li class="idee"><span class="sr">Idee: </span>Später vielleicht weitere Länder</li><li class="offen"><span class="sr">offen: </span>Wetter</li><li class="offen"><span class="sr">offen: </span>Andere Überlebende, die man in die Basis holt</li><li class="offen"><span class="sr">offen: </span>Erinnerungen und neue Fähigkeiten</li><li class="offen"><span class="sr">offen: </span>Geschichte und Endboss</li></ul>
+        </section>
+        <section class="stufe">
+          <h4><b>S6</b> Ton, Menüs, Speichern</h4>
+          <ul><li class="offen"><span class="sr">offen: </span>Geräusche und Musik</li><li class="offen"><span class="sr">offen: </span>Menüs, Einstellungen, Grafik-Stufen</li><li class="offen"><span class="sr">offen: </span>Karte und Einführung</li><li class="offen"><span class="sr">offen: </span>Speichern im Bett und im Zelt</li></ul>
+        </section>
+        <section class="stufe">
+          <h4><b>S7</b> Testen &amp; flüssig machen</h4>
+          <ul><li class="offen"><span class="sr">offen: </span>Freundesrunden</li><li class="offen"><span class="sr">offen: </span>Läuft auf normalen PCs</li><li class="offen"><span class="sr">offen: </span>8 bis 10 Spieler gleichzeitig</li></ul>
+        </section>
+        <section class="stufe">
+          <h4><b>S8</b> Veröffentlichen?</h4>
+          <ul><li class="offen"><span class="sr">offen: </span>Falls wir wollen: über Steam</li></ul>
+        </section>
+      </div>
+      <p class="note legende"><span class="ok">fertig</span> <span class="laeuft">läuft</span> <span class="offen">offen</span> <span class="idee">Idee</span> · Kein Zeitdruck. Lieber klein und mit vielen Details als groß und halb fertig.</p>
     </section>
 
     <section class="reveal">
