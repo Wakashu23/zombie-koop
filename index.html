@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zombie-Koop · Ein Hobby-Spiel in Arbeit</title>
-<meta name="description" content="Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Ein Hobby-Spiel in Arbeit.">
+<title>What Remains · Ein Hobby-Spiel in Arbeit</title>
+<meta name="description" content="What Remains: Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Ein Hobby-Spiel in Arbeit.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#071114">
 <link rel="stylesheet" href="style.css">
@@ -13,12 +13,13 @@
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <header class="hero">
-  <div class="photo" role="img" aria-label="Ein verängstigter Mann kriecht nachts im Regen über eine Straße, hinter ihm laufen Schatten zwischen einem liegen gebliebenen Bus und einer Apotheke. Konzeptbild."></div>
+  <div class="photo" role="img" aria-label="Ein nebliger Kiefernforst mit Farn und Moos, Sonnenlicht fällt zwischen den Stämmen hindurch. Bild aus dem Spiel."></div>
   <div class="hero-text">
     <p class="kicker">Ein Hobby-Spiel · in Arbeit</p>
-    <h1>Jahrzehnte danach.<br>Ein Dorf. Und wir.</h1>
+    <h1 class="logo"><img src="bilder/logo.webp" alt="What Remains" width="1376" height="768"></h1>
+    <p class="claim">Jahrzehnte danach. Ein Dorf. Und wir.</p>
     <p class="intro">Zombie-Survival auf dem Land in Deutschland: bauen, graben, überleben, zusammen mit bis zu zehn Freunden. Gebaut mit Unreal Engine 5.8, Claude hilft beim Programmieren.</p>
-    <p class="stand">Stand 01.12.2026 · Der endgültige Name wird gerade im Freundeskreis abgestimmt.</p>
+    <p class="stand">Stand 13.12.2026 · Der Name steht: What Remains.</p>
   </div>
 </header>
 
@@ -38,25 +39,25 @@
       <h2>Der Weg bis zum Spiel</h2>
       <!-- Fortschritt: Klasse "done" = geschafft, "now" = gerade dran. -->
       <ol class="route" aria-label="Fahrplan S0 bis S8">
-        <li class="now"><b>S0</b><span>Idee &amp; Konzept</span><em>hier sind wir</em></li>
-        <li><b>S1</b><span>Projekt anlegen</span></li>
-        <li><b>S2</b><span>Erste eigene Figur</span></li>
-        <li><b>S3</b><span>Prototyp: das Dorf</span></li>
+        <li class="done"><b>S0</b><span>Idee &amp; Konzept</span></li>
+        <li class="done"><b>S1</b><span>Projekt anlegen</span></li>
+        <li class="done"><b>S2</b><span>Erste eigene Figur</span></li>
+        <li class="now"><b>S3</b><span>Prototyp: das Dorf</span><em>hier sind wir</em></li>
         <li><b>S4</b><span>Spielregeln</span></li>
         <li><b>S5</b><span>Welt &amp; Inhalte</span></li>
         <li><b>S6</b><span>Ton, Menüs, Speichern</span></li>
         <li><b>S7</b><span>Testen &amp; flüssig machen</span></li>
         <li><b>S8</b><span>Veröffentlichen?</span></li>
       </ol>
-      <p class="note">Befragung zur Spielidee: <strong>8 von 9 Runden fertig.</strong> Rahmen, Kern des Spiels, Welt, Figuren, Spielregeln, Aussehen, Ton und Bedienung sind besprochen. Es fehlt Runde 9: Name und Veröffentlichung. Danach wird das Konzept geschrieben und der erste kleine Prototyp festgelegt. Gebaut wird noch nicht: Erst kommt der Plan, dann das Unreal-Projekt.</p>
+      <p class="note"><strong>Konzept, Projekt und erste Figur sind fertig.</strong> Das Spiel läuft schon: Man kann als eigene Spielerin durch das Dorf und den Wald laufen, zu zweit über das Netz, und Dinge einsammeln. Jetzt bauen wir das Dorf zum ersten spielbaren Prototyp aus.</p>
       <details class="more">
         <summary>Alle Stufen genauer</summary>
         <ol class="road">
-          <li class="now"><b>S0</b><span><strong>Befragung und Konzept</strong> (läuft): Spielidee festhalten, Umfang prüfen, ersten Prototyp festlegen.</span></li>
-          <li><b>S0b</b><span>Zweite Sicherung außerhalb des PCs</span></li>
-          <li><b>S1</b><span>Unreal-Projekt anlegen, Claude bedient den Editor mit</span></li>
-          <li><b>S2</b><span>3D-Weg testen: eine eigene Figur ins Spiel bringen und bewegen</span></li>
-          <li><b>S3</b><span>Erster spielbarer Prototyp: ein kleines Dorf zum Herumlaufen und Bauen</span></li>
+          <li class="done"><b>S0</b><span><strong>Befragung und Konzept</strong> (fertig): Spielidee festgehalten, Umfang geprüft, ersten Prototyp festgelegt.</span></li>
+          <li class="done"><b>S0b</b><span>Zweite Sicherung außerhalb des PCs (fertig)</span></li>
+          <li class="done"><b>S1</b><span>Unreal-Projekt angelegt, Claude bedient den Editor mit (fertig)</span></li>
+          <li class="done"><b>S2</b><span>Eigene Figur im Spiel, sie läuft und lässt sich steuern (fertig)</span></li>
+          <li class="now"><b>S3</b><span><strong>Erster spielbarer Prototyp</strong> (läuft): ein Dorf zum Herumlaufen, Sammeln und Bauen</span></li>
           <li><b>S3b</b><span>Freunde testen lassen: Macht der Kern Spaß?</span></li>
           <li><b>S4</b><span>Spielregeln ausbauen: Kampf, Herstellen, Bauen, Gegner</span></li>
           <li><b>S5</b><span>Welt, Figuren und Inhalte</span></li>
@@ -73,10 +74,12 @@
       <h2>Diese Woche</h2>
       <!-- Markierung: tag = läuft, tag signal = entscheiden, tag leise = als Nächstes -->
       <ol class="log">
-        <li><span class="tag">läuft</span><p><strong>Der Name des Spiels.</strong> Vier Vorschläge, eigene Ideen sind willkommen.</p></li>
-        <li><span class="tag">läuft</span><p><strong>Diese Seite.</strong> Seit dem 1. Dezember online, damit alle sehen, wo wir stehen. Als Nächstes kommen die ersten Bilder.</p></li>
-        <li><span class="tag signal">entscheiden</span><p><strong>Graben und Koop.</strong> Zwei Technik-Recherchen sind fertig. Die Empfehlungen werden jetzt gemeinsam besprochen.</p></li>
-        <li><span class="tag leise">als Nächstes</span><p><strong>Zweite Sicherung.</strong> Muss stehen, bevor das Unreal-Projekt angelegt wird.</p></li>
+        <li><span class="tag">läuft</span><p><strong>Das Dorf.</strong> Ein fränkisches Bauerndorf mit krummen Straßen, Höfen, Kirche, Wirtshaus und Tankstelle. 24 Haustypen sind gebaut, alle begehbar, manche mit Keller und Dachboden. Das erste echte Haus steht schon im Dorf, die anderen ersetzen nach und nach die grauen Platzhalter.</p></li>
+        <li><span class="tag">läuft</span><p><strong>Wald, Wasser und Tiere.</strong> Rund ums Dorf wachsen Mischwald und Kiefernforst mit fast 2.000 Bäumen, die im Wind wehen. Dazu Unterholz, über 160 umgestürzte Bäume, Wiesen mit Blumen, verwilderte Gärten, ein Weiher mit Schilf und Seerosen, kleine Bäche und Sümpfe. Rehe, Hirsche, Füchse, Rotkehlchen, Krähen und Schmetterlinge sind unterwegs, im Dorf wartet ein Hund.</p></li>
+        <li><span class="tag">läuft</span><p><strong>Einsammeln.</strong> Mit der Taste E hebst du Dinge auf und packst sie in den Rucksack. Der trägt bis zu 30 kg, danach wird es zu schwer.</p></li>
+        <li><span class="tag">fertig</span><p><strong>Unsere Spielerin.</strong> Die erste eigene Spielfigur ist im Spiel: schwarze Lederjacke mit Fellkragen, Cargohose, Stiefel. Die Jacke ist selbst entworfen und gebaut.</p></li>
+        <li><span class="tag">fertig</span><p><strong>Zu zweit spielen.</strong> Einer ist Gastgeber, der andere kommt übers Netz dazu. Der erste Test zu zweit im Dorf läuft flüssig.</p></li>
+        <li><span class="tag leise">als Nächstes</span><p><strong>Straßen und Bach im Dorf</strong>, danach die übrigen Häuser. Später unsere eigene Basis: ein Haus, das ihr ausbauen und verteidigen könnt.</p></li>
       </ol>
     </section>
 
@@ -84,15 +87,28 @@
       <p class="kicker">Eckdaten</p>
       <h2>Was bisher geplant ist</h2>
       <dl class="facts">
-        <div><dt>Spieler</dt><dd>Koop für 8, Ziel bis 10. Geplant: Jeder spielt am eigenen PC, zuerst ist einer Gastgeber. Ein eigener Server ist später denkbar. Die Technik ist noch nicht entschieden.</dd></div>
+        <div><dt>Spieler</dt><dd>Koop für 8, Ziel bis 10. Jeder spielt am eigenen PC, einer ist Gastgeber. Verbunden wird später über Steam.</dd></div>
         <div><dt>Gerät und Alter</dt><dd>Windows-PC, ab 18. Grafik-Stufen, damit es auch auf normalen PCs läuft.</dd></div>
         <div><dt>Sicht</dt><dd>Ich-Sicht und Third Person, jederzeit umschaltbar.</dd></div>
         <div><dt>Ort</dt><dd>Deutschland, Start in einem Dorf auf dem Land. Die Welt ist fest, nicht jedes Mal zufällig.</dd></div>
         <div><dt>Schwerpunkt</dt><dd>Bauen, Herstellen, Überleben, Erkunden, Besserwerden. Kämpfen gehört dazu.</dd></div>
         <div><dt>Bauen</dt><dd>Teile rasten sauber ein. Ein Bauplan zeigt, was fehlt, alle bringen Material. Abbauen gibt alles zurück.</dd></div>
-        <div><dt>Graben</dt><dd>Burggraben ums Haus und Tunnel. Empfehlung: in vorbereiteten Grabungszonen, noch nicht entschieden.</dd></div>
+        <div><dt>Graben</dt><dd>Burggraben ums Haus und Tunnel. Geplant: überall frei graben. Vorher prüfen wir in einem Technik-Test, ob das gut läuft.</dd></div>
+        <div><dt>Speichern</dt><dd>Automatisch, dazu selbst an bestimmten Stellen wie Zelt oder Bett. Im Bett wachst du nach einem Tod wieder auf.</dd></div>
         <div><dt>Sterben</dt><dd>Kein Drama: Mitspieler helfen auf, sonst Aufwachen in der Basis. Fähigkeiten bleiben.</dd></div>
         <div><dt>Ziel</dt><dd>Eher endlos. Es gibt einen Endboss und ein verstecktes zweites Ende.</dd></div>
+      </dl>
+    </section>
+
+    <section class="reveal">
+      <p class="kicker">Wer dabei ist</p>
+      <h2>Das Team</h2>
+      <p class="lead">Wir sind vier Freunde, die in ihrer Freizeit an dem Spiel bauen. Jeder hat seinen Bereich:</p>
+      <dl class="facts">
+        <div><dt>Spielidee und Natur</dt><dd>Idee und Leitung, Spielfiguren, Wald, Tiere und Programmieren mit Claude.</dd></div>
+        <div><dt>Dorf und Gebäude</dt><dd>Straßen, Häuser, Höfe, Zäune und alles, was im Dorf steht. Dazu der Spiel-Server.</dd></div>
+        <div><dt>Planung und Story</dt><dd>Behält die Aufgaben im Blick und hilft bei Geschichte und Spielmodi.</dd></div>
+        <div><dt>Fehlersuche und Sicherheit</dt><dd>Findet Fehler und sorgt dafür, dass Server und Koop sicher sind.</dd></div>
       </dl>
     </section>
 
@@ -100,7 +116,7 @@
       <p class="kicker">Mitmachen</p>
       <h2>So kannst du mitmachen</h2>
       <ol class="steps">
-        <li><strong>Ideen und Namensvorschläge schicken.</strong> Einfach direkt an uns, gern als kurze Nachricht.</li>
+        <li><strong>Ideen schicken.</strong> Einfach direkt an uns, gern als kurze Nachricht.</li>
         <li><strong>Fest einsteigen.</strong> Sag Bescheid, dann bekommst du Zugang zu unserer internen Aufgabentafel. Dort kannst du Aufgaben übernehmen und abhaken.</li>
         <li><strong>Mit Claude Code mitarbeiten.</strong> Wer selbst mit Claude arbeitet, bekommt auf Anfrage Zugang zum gemeinsamen Wissensordner mit Spielidee, Story und Recherchen.</li>
         <li><strong>Später testen.</strong> Sobald der erste Prototyp läuft (Stufe S3b), suchen wir Testspieler.</li>
@@ -114,11 +130,23 @@
     <section class="reveal">
       <p class="kicker">Galerie</p>
       <h2>Bilder aus der Werkstatt</h2>
-      <p class="lead">Hier erscheinen Konzeptbilder und später Bilder aus dem Spiel. Ein Klick vergrößert das Bild, am Handy wischst du zum nächsten.</p>
+      <p class="lead">Echte Bilder aus dem Spiel, Stand 13.12.2026. Noch nicht fertig: Viele Häuser sind graue Platzhalter. Ein Klick vergrößert das Bild, am Handy wischst du zum nächsten.</p>
     </section>
     <!-- Bilder so eintragen (nur freigegebene, verkleinert, ohne EXIF):
          <figure><button type="button"><img src="bilder/name.webp" alt="Kurze Beschreibung" loading="lazy" width="1600" height="900"></button><figcaption>Bildunterschrift</figcaption></figure> -->
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery" id="gallery">
+      <figure><button type="button"><img src="bilder/screenshots/spielerin.webp" alt="Die Spielerin in dunkler Lederjacke im lichten Mischwald zwischen Farnen, hinter ihr eine zweite Spielerin." loading="lazy" width="1920" height="1080"></button><figcaption>Unsere Spielerin, zu zweit im Mischwald unterwegs.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/hirsch.webp" alt="Ein Hirsch mit Geweih steht auf einer Lichtung im Kiefernwald." loading="lazy" width="1920" height="1080"></button><figcaption>Ein Hirsch auf einer Lichtung.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/reh.webp" alt="Ein Reh im sonnigen Wald, rundherum Farn und hohe Bäume." loading="lazy" width="1920" height="1080"></button><figcaption>Ein Reh zwischen den Farnen.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/hof_tiere.webp" alt="Hund und zwei Schweine im Garten hinter einem Bauernhaus, daneben graue Platzhalter-Häuser." loading="lazy" width="1920" height="1080"></button><figcaption>Hund und Schweine hinter dem ersten Bauernhaus. Die grauen Klötze werden noch zu Häusern.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/bach.webp" alt="Ein Bächlein fließt durch den Wald, an den Ufern wachsen Farne." loading="lazy" width="1920" height="1080"></button><figcaption>Ein Bach im Wald.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/sumpf.webp" alt="Ein Waldsumpf mit Schlamm, Wasser und Farn, rechts fließt ein Bächlein hinein." loading="lazy" width="1920" height="1080"></button><figcaption>Ein Sumpf im Wald, gespeist von einem Bach.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/sumpf_pfuetzen.webp" alt="Eine schlammige Sumpffläche mit Pfützen, Binsen und einem liegenden Ast." loading="lazy" width="1920" height="1080"></button><figcaption>Schlamm, Pfützen und Binsen.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/sumpf_forst.webp" alt="Ein nebliger Kiefernforst mit Moos, Farn und einem umgestürzten Stamm." loading="lazy" width="1920" height="1080"></button><figcaption>Nebel im Kiefernforst.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/wald.webp" alt="Ein lichter Mischwald mit Farnen und Sonnenflecken auf dem Waldboden." loading="lazy" width="1920" height="1080"></button><figcaption>Lichter Mischwald, Bäume und Farn wehen im Wind.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/weiher.webp" alt="Der Weiher mit Schilf und Wasserpflanzen vor dem Waldrand." loading="lazy" width="1920" height="1080"></button><figcaption>Der Weiher am Dorfrand.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/bauernhaus.webp" alt="Ein Bauernhaus mit rotem Ziegeldach, daneben graue Platzhalter." loading="lazy" width="1920" height="1080"></button><figcaption>Das erste echte Haus im Dorf. Innen begehbar, vom Keller bis zum Dachboden.</figcaption></figure>
+    </div>
     <div class="empty" id="gallery-empty">
       <strong>Die ersten Bilder kommen bald.</strong>
       <span>Wir zeigen nur Bilder, die wir selbst gemacht und freigegeben haben.</span>

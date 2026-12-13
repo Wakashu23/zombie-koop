@@ -55,12 +55,18 @@ h3{font-size:var(--s-h3)}
 
 /* ---------- Kopfbereich ---------- */
 .hero{position:relative;min-height:86vh;min-height:86svh;display:grid;align-items:end;overflow:hidden;background:var(--bg)}
-.hero .photo{position:absolute;inset:0;background:url("bilder/hero.webp") 78% 28%/cover no-repeat}
+.hero .photo{position:absolute;inset:0;background:url("bilder/screenshots/sumpf_forst.webp") 60% 40%/cover no-repeat;filter:saturate(.75) brightness(.7)}
 .hero .photo::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(7,17,20,.85) 0%,rgba(7,17,20,.4) 50%,rgba(7,17,20,0) 75%),
+  background:linear-gradient(90deg,rgba(7,17,20,.9) 0%,rgba(7,17,20,.55) 50%,rgba(7,17,20,.15) 80%),
              linear-gradient(0deg,var(--bg) 0%,rgba(7,17,20,0) 40%)}
 .hero-text{position:relative;z-index:2;display:grid;gap:var(--raum-2);padding:0 6vw 12vh;max-width:min(600px,46vw)}
 .hero h1{font-size:var(--s-h1);line-height:.98}
+/* Logo „What Remains“ als Bild, Ränder laufen weich in den Hintergrund aus */
+.hero h1.logo{margin:0 0 -6% -8%;width:min(720px,112%)}
+.hero h1.logo img{display:block;width:100%;height:auto;mix-blend-mode:lighten;
+  -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 45%,transparent 92%);
+          mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 45%,transparent 92%)}
+.claim{font-family:var(--kopf);font-size:var(--s-h3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--text)}
 .intro{max-width:52ch;color:var(--text-2)}
 .stand{font-size:var(--s-klein);color:var(--muted)}
 @media (max-width:900px){
@@ -151,6 +157,7 @@ blockquote{font-family:var(--erz);font-style:italic;font-size:var(--s-h3);line-h
 .gallery button:hover img{transform:scale(1.03)}
 .gallery figcaption{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;font-size:var(--s-klein);color:#eef;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
 .empty{display:grid;gap:var(--raum-1);padding:var(--raum-3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);max-width:var(--mass)}
+.empty[hidden]{display:none}
 .empty strong{color:var(--text);font-family:var(--kopf);font-size:var(--s-h3);font-weight:600;text-transform:uppercase}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(3,8,10,.95);display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;padding:20px;touch-action:pan-y}
 .lightbox[hidden]{display:none}
@@ -173,3 +180,4 @@ footer{max-width:1080px;margin:0 auto;padding:var(--raum-3) 6vw var(--raum-4);bo
   .reveal{opacity:1;transform:none;transition:none}
   .gallery img{transition:none}
 }
+
