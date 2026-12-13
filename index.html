@@ -147,6 +147,19 @@
       <figure><button type="button"><img src="bilder/screenshots/weiher.webp" alt="Der Weiher mit Schilf und Wasserpflanzen vor dem Waldrand." loading="lazy" width="1920" height="1080"></button><figcaption>Der Weiher am Dorfrand.</figcaption></figure>
       <figure><button type="button"><img src="bilder/screenshots/bauernhaus.webp" alt="Ein Bauernhaus mit rotem Ziegeldach, daneben graue Platzhalter." loading="lazy" width="1920" height="1080"></button><figcaption>Das erste echte Haus im Dorf. Innen begehbar, vom Keller bis zum Dachboden.</figcaption></figure>
     </div>
+    <section class="reveal">
+      <p class="kicker">Baustelle</p>
+      <h2>So entsteht das Dorf</h2>
+      <p class="lead">Über 20 Haustypen sind schon gebaut, jeder begehbar. Hier siehst du den Rohbau, bevor Farbe, Möbel und Verfall dazukommen.</p>
+    </section>
+    <div class="gallery">
+      <figure><button type="button"><img src="bilder/screenshots/dorf_uebersicht.webp" alt="Das Dorf von oben mit geschwungenen Wegen, grauen Platzhalter-Häusern und Wald drumherum." loading="lazy" width="1920" height="1080"></button><figcaption>Das Dorf von oben: Die Straßen sind neu, die grauen Klötze werden nach und nach echte Häuser.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/dorf_strasse.webp" alt="Eine Bundesstraße mit Mittelstreifen führt in einer Kurve auf das Dorf zu." loading="lazy" width="1920" height="1080"></button><figcaption>Die Bundesstraße ins Dorf.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/dorf_bach.webp" alt="Ein Bach fließt in seinem Bett durchs Dorf auf einen Durchlass unter der Straße zu." loading="lazy" width="1920" height="1080"></button><figcaption>Der neue Bach vom Weiher durchs Dorf.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/kirche.webp" alt="Eine Kirche mit Turm und rotem Dach als Rohbau." loading="lazy" width="1920" height="1080"></button><figcaption>Die Kirche als Rohbau. Der Turm ist begehbar bis zur Glockenstube.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/kirche_innen.webp" alt="Das Kirchenschiff innen mit Bankreihen und hohen, schmalen Fenstern." loading="lazy" width="1920" height="1080"></button><figcaption>Innen in der Kirche. Hier soll später buntes Glas hinein.</figcaption></figure>
+      <figure><button type="button"><img src="bilder/screenshots/tankstelle.webp" alt="Eine Tankstelle mit großem Vordach und Zapfsäulen als Rohbau." loading="lazy" width="1920" height="1080"></button><figcaption>Die Tankstelle mit Werkstatt.</figcaption></figure>
+    </div>
     <div class="empty" id="gallery-empty">
       <strong>Die ersten Bilder kommen bald.</strong>
       <span>Wir zeigen nur Bilder, die wir selbst gemacht und freigegeben haben.</span>
@@ -241,7 +254,7 @@
   show();
 
   /* Galerie mit Leuchtkasten */
-  var figs=[].slice.call(document.querySelectorAll("#gallery figure"));
+  var figs=[].slice.call(document.querySelectorAll(".gallery figure"));
   $("#gallery-empty").hidden=figs.length>0;
   var lb=$("#lightbox"),img=$("#lb-img"),cap=$("#lb-cap"),i=0,last=null;
   function open(n){i=(n+figs.length)%figs.length;var f=figs[i],im=f.querySelector("img");
