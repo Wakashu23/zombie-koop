@@ -34,4 +34,5 @@ Kein Baukasten-Programm, keine Bibliotheken. Einfach die Dateien bearbeiten.
 - Keine Fotos von echten Häusern, Hausnummern, Kennzeichen oder Personen.
 - Keine Story-Spoiler (Herkunft der Seuche, warum manche verschont bleiben, was hinter dem versteckten Ende steckt).
 - Keine fremden Dienste: keine Google Fonts, keine eingebetteten Videos, keine Cookies, kein Kontaktformular, keine Dateien von fremden Servern. **Einzige Ausnahme (entschieden 03.12.2026):** der Besucherzähler GoatCounter (ohne Cookies, speichert keine IP-Adressen), eingebunden ganz unten in `index.html`, mit Hinweis im Fußbereich. Übersicht: https://wakashu.goatcounter.com
+- **Zweite Ausnahme (13.12.2026):** Formular „Schreib uns“ über Web3Forms (kostenlos, 250 Nachrichten/Monat). Der Schlüssel `access_key` in `index.html` ist öffentlich und darf dort stehen; die Empfängeradresse steht nicht auf der Seite. Hinweis im Fußbereich.
 - Bilder: nur freigegebene, höchstens 1920 Pixel breit, möglichst unter 300 KB, `.webp` oder `.jpg`, Fotodaten (EXIF) entfernt, mit Alternativtext (`alt`).
