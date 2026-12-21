@@ -300,7 +300,9 @@
       if(a.dataset.tab===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
     observe();
   }
-  window.addEventListener("hashchange",function(){show();var n=$("nav.tabs");window.scrollTo({top:n.offsetTop,behavior:"auto"})});
+  /* Neuer Reiter startet immer oben: direkt unter der Reiterleiste (nicht an der alten Scroll-Stelle) */
+  window.addEventListener("hashchange",function(){show();var n=$("nav.tabs"),m=$("#inhalt");
+    var ziel=m.getBoundingClientRect().top+window.pageYOffset-n.offsetHeight;window.scrollTo({top:Math.max(0,ziel),behavior:"instant"})});
 
   /* Sanftes Einblenden (entfällt bei „weniger Bewegung“, siehe style.css) */
   var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12}):null;
