@@ -28,7 +28,7 @@ Fester Ablauf, etwa alle zwei Wochen (entschieden 25.12.2026). Die ausführliche
 2. **Neu eintragen:** oben im Reiter Neu (Datum als `tag`, fettes Stichwort, 1 bis 3 Sätze, höchstens etwa 10 Einträge). In der Übersicht unter „Neu seit …“ nur die 3 wichtigsten.
 3. **Weg:** Unterpunkte (`ok`, `laeuft`, `offen`, `idee`), Fortschrittsleiste (`done`, `now` mit `<em>hier sind wir</em>`) und den Satz darunter (`class="note"`) anpassen.
 4. **Stand-Datum** im Startbereich (`class="stand"`) ändern.
-5. **Bilder:** nach `bilder/screenshots/`, Name mit Datum vorne (`2026-12-25_name.webp`), Muster als Kommentar bei der Galerie.
+5. **Bilder:** nach `bilder/screenshots/`, Name mit Datum vorne, immer **zwei Fassungen**: `2026-12-25_name.webp` (1920 breit, für die Übersicht) und `2026-12-25_name_4k.webp` (3840 breit, lädt beim Antippen über `data-gross`). Muster als Kommentar bei der Galerie. Nie auf eine Dateigröße drücken, die meisten schauen am Handy und zoomen (Wunsch von Wakashu23, 25.12.2026).
 6. Nach Änderungen an `style.css` die Nummer `style.css?v=…` in `index.html` hochzählen, sonst zeigen Browser die alte Gestaltung.
 
 **Rezept für scharfe Screenshots (Unreal):** Auflösung 100 bis 200 % statt „nach Bildschirm“, Texturspeicher hochstellen, Figuren in höchster Detailstufe, nah ran, `HighResShot 2`, dann auf 1920 Pixel Breite verkleinern, WebP Qualität 90, ohne Fotodaten. Nicht auf 300 KB drücken, sonst wird es pixelig.

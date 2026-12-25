@@ -230,7 +230,8 @@
       <p class="note">Damals waren viele Häuser noch graue Platzhalter.</p>
     </section>
     <!-- Bilder so eintragen (nur freigegebene, verkleinert, ohne EXIF):
-         <figure><button type="button"><img src="bilder/name.webp" alt="Kurze Beschreibung" loading="lazy" width="1600" height="900"></button><figcaption>Bildunterschrift</figcaption></figure> -->
+         <figure><button type="button"><img src="bilder/screenshots/2026-12-25_name.webp" data-gross="bilder/screenshots/2026-12-25_name_4k.webp" alt="Kurze Beschreibung" loading="lazy" width="1920" height="1080"></button><figcaption>Bildunterschrift</figcaption></figure>
+         data-gross = volle 4K-Fassung, die beim Antippen im Leuchtkasten lädt. -->
     <div class="gallery" id="gallery">
       <figure><button type="button"><img src="bilder/screenshots/spielerin.webp" alt="Die Spielerin in Jacke mit hellem Kragen steht im sonnigen Mischwald zwischen Farnen." loading="lazy" width="1920" height="1080"></button><figcaption>Unsere Spielerin im Mischwald.</figcaption></figure>
       <figure><button type="button"><img src="bilder/screenshots/hirsch.webp" alt="Ein Hirsch mit Geweih steht auf einer Lichtung im Kiefernwald." loading="lazy" width="1920" height="1080"></button><figcaption>Ein Hirsch auf einer Lichtung.</figcaption></figure>
@@ -357,7 +358,7 @@
   $("#gallery-empty").hidden=figs.length>0;
   var lb=$("#lightbox"),img=$("#lb-img"),cap=$("#lb-cap"),i=0,last=null;
   function open(n){i=(n+figs.length)%figs.length;var f=figs[i],im=f.querySelector("img");
-    img.src=im.src;img.alt=im.alt;cap.textContent=(f.querySelector("figcaption")||{}).textContent||"";
+    img.src=im.dataset.gross||im.src;img.alt=im.alt;cap.textContent=(f.querySelector("figcaption")||{}).textContent||"";
     lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".lb-close").focus()}
   function close(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus()}
   figs.forEach(function(f,n){f.querySelector("button").addEventListener("click",function(){last=this;open(n)})});
