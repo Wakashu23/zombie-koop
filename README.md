@@ -23,15 +23,15 @@ Kein Baukasten-Programm, keine Bibliotheken. Einfach die Dateien bearbeiten.
 - Die Seite bleibt auch im Hellmodus des Systems dunkel. Das sanfte Einblenden entfällt bei „weniger Bewegung“.
 
 ## So aktualisiert man die Seite
-Fester Ablauf, etwa alle zwei Wochen (entschieden 25.12.2026). Die ausführliche Fassung steht im Wissensordner unter `Aufgaben-Details/Webseite-bauen.md`, Abschnitt „Homepage aktualisieren“.
-1. **Aufräumen:** Einträge im Reiter **Neu** (`id="p-neu"`), die älter als zwei Wochen sind, ziehen in den **Verlauf** (Reiter Weg, `id="verlauf"`, Datum als `tag leise`). Ihre Bilder aus `id="neu-bilder"` ziehen in die **Galerie**, als neuer Block ganz oben mit `<h3 class="zeitraum">`.
+Fester Ablauf, etwa alle drei Wochen (entschieden 25.12.2026). Die ausführliche Fassung steht im Wissensordner unter `Aufgaben-Details/Webseite-bauen.md`, Abschnitt „Homepage aktualisieren“.
+1. **Aufräumen:** Einträge im Reiter **Neu** (`id="p-neu"`), die älter als drei Wochen sind, ziehen in den **Verlauf** (Reiter Weg, `id="verlauf"`, Datum als `tag leise`). Ihre Bilder aus `id="neu-bilder"` ziehen in die **Galerie**, als neuer Block ganz oben mit `<h3 class="zeitraum">`.
 2. **Neu eintragen:** oben im Reiter Neu (Datum als `tag`, fettes Stichwort, 1 bis 3 Sätze, höchstens etwa 10 Einträge). In der Übersicht unter „Neu seit …“ nur die 3 wichtigsten.
 3. **Weg:** Unterpunkte (`ok`, `laeuft`, `offen`, `idee`), Fortschrittsleiste (`done`, `now` mit `<em>hier sind wir</em>`) und den Satz darunter (`class="note"`) anpassen.
 4. **Stand-Datum** im Startbereich (`class="stand"`) ändern.
 5. **Bilder:** nach `bilder/screenshots/`, Name mit Datum vorne, immer **zwei Fassungen**: `2026-12-25_name.webp` (1920 breit, für die Übersicht) und `2026-12-25_name_4k.webp` (3840 breit, lädt beim Antippen über `data-gross`). Muster als Kommentar bei der Galerie. Nie auf eine Dateigröße drücken, die meisten schauen am Handy und zoomen (Wunsch von Wakashu23, 25.12.2026).
 6. Nach Änderungen an `style.css` die Nummer `style.css?v=…` in `index.html` hochzählen, sonst zeigen Browser die alte Gestaltung.
 
-**Rezept für scharfe Screenshots (Unreal):** Auflösung 100 bis 200 % statt „nach Bildschirm“, Texturspeicher hochstellen, Figuren in höchster Detailstufe, nah ran, `HighResShot 2`, dann auf 1920 Pixel Breite verkleinern, WebP Qualität 90, ohne Fotodaten. Nicht auf 300 KB drücken, sonst wird es pixelig.
+**Rezept für scharfe Screenshots (Unreal):** Auflösung 100 bis 200 % statt „nach Bildschirm“, Texturspeicher hochstellen, Figuren in höchster Detailstufe, nah ran, `HighResShot 2` (4K), daraus zwei Fassungen: 3840 und 1920 Pixel breit, WebP Qualität 90, ohne Fotodaten. Nicht auf 300 KB drücken, sonst wird es pixelig.
 
 ## Regeln vor jedem Hochladen
 - Keine echten Namen, Adressen, Telefonnummern, E-Mail-Adressen, keine GitHub-Namen im Text.
@@ -40,4 +40,4 @@ Fester Ablauf, etwa alle zwei Wochen (entschieden 25.12.2026). Die ausführliche
 - Keine Story-Spoiler (Herkunft der Seuche, warum manche verschont bleiben, was hinter dem versteckten Ende steckt).
 - Keine fremden Dienste: keine Google Fonts, keine eingebetteten Videos, keine Cookies, keine Dateien von fremden Servern. **Ausnahme (entschieden 03.12.2026):** der Besucherzähler GoatCounter (ohne Cookies, speichert keine IP-Adressen), eingebunden ganz unten in `index.html`, mit Hinweis im Fußbereich. Übersicht: https://wakashu.goatcounter.com
 - **Zweite Ausnahme (13.12.2026):** Formular „Schreib uns“ über Web3Forms (kostenlos, 250 Nachrichten/Monat). Der Schlüssel `access_key` in `index.html` ist öffentlich und darf dort stehen; die Empfängeradresse steht nicht auf der Seite. Hinweis im Fußbereich.
-- Bilder: nur freigegebene, höchstens 1920 Pixel breit (Qualität vor Dateigröße, siehe Rezept oben), `.webp` oder `.jpg`, Fotodaten (EXIF) entfernt, mit Alternativtext (`alt`).
+- Bilder: nur freigegebene, je in 1920 und 3840 Pixel Breite (Qualität vor Dateigröße, siehe Rezept oben), `.webp` oder `.jpg`, Fotodaten (EXIF) entfernt, mit Alternativtext (`alt`).
