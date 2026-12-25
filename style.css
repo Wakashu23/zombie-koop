@@ -209,3 +209,7 @@ footer{max-width:1080px;margin:0 auto;padding:var(--raum-3) 6vw var(--raum-4);bo
   .gallery img{transition:none}
 }
 
+/* Neu und Verlauf (25.12.2026) */
+.zeitraum{margin:var(--raum-2) 0 4px;font-size:var(--s-h3)}
+#neu-bilder{margin-top:var(--raum-2)}
+#neu-bilder:empty{display:none}
